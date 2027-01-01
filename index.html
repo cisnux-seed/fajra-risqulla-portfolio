@@ -12,7 +12,7 @@
   --bg: #fff; --ink: #14201b; --soft: #52615a; --line: #d9e1dc; --track: #eef3ef; --bar: #2f7d61; --link: #0b6b4f; --panel: #eaf3ec;
 }
 @media (prefers-color-scheme: dark) {
-  .phones { --case: #3d4d45; }
+  .stage { --case: #3d4d45; }
   :root { --bg: #0e1412; --ink: #e8efea; --soft: #a2b1a9; --line: #28332e; --track: #18211d; --bar: #4c9c7e; --link: #8fd9bb; --panel: #16211c; }
 }
 * { box-sizing: border-box; margin: 0; }
@@ -61,26 +61,36 @@ details[open] .bar { background: var(--lime); box-shadow: inset 0 0 0 1.5px var(
 .detail li + li { margin-top: 6px; }
 .when { color: var(--soft); }
 
-.project { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 48px 0; }
-.project p { margin-top: 12px; max-width: 32em; }
-.project .go { font-weight: 600; }
-.flow { width: 100%; height: auto; background: var(--deep); border-radius: 16px; }
-.flow path { stroke: var(--lime); stroke-width: 1.8; fill: none; stroke-dasharray: 4 8; opacity: .75; }
-.flow rect { fill: #1b5241; }
-.flow circle, .flow .verdict { fill: var(--lime); }
-.flow text { fill: var(--pale); font: 600 15px system-ui, sans-serif; text-anchor: middle; }
-.flow .on-lime { fill: var(--deep); }
-.screens { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; padding-bottom: 72px; }
-.screens figure:first-child { grid-column: 1 / -1; }
-.screens img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
-.screens figcaption { margin-top: 10px; color: var(--soft); font-size: 15px; }
-.phones { display: flex; justify-content: center; background: var(--panel); border-radius: 16px; padding: 40px 20px 0; height: 400px; overflow: hidden; order: -1; }
-.phones img { width: 180px; height: 368px; border-radius: 16px 16px 0 0; border: 5px solid var(--case, #14201b); border-bottom: 0; background: #fff; }
-.phones img:first-child { transform: translate(28px, 44px) rotate(-5deg); }
-.phones img:nth-child(2) { z-index: 1; transform: translateY(26px); }
-.phones img:last-child { transform: translate(-28px, 44px) rotate(5deg); }
-.more { padding-top: 24px; max-width: 34em; }
-.more p { margin-top: 6px; color: var(--soft); }
+.feature { margin-top: 32px; }
+.feature h3 { font-size: 30px; }
+.feature p { margin-top: 10px; max-width: 44em; }
+.stage { display: flex; justify-content: center; background: var(--panel); border-radius: 16px; height: 400px; overflow: hidden; }
+.feature .stage { height: 722px; margin-top: 28px; }
+.feature .note { margin-top: 12px; color: var(--soft); font-size: 15px; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 64px; }
+.cards h3 { margin-top: 20px; }
+.cards p { margin-top: 8px; }
+.go { font-weight: 600; }
+.flow { width: 100%; max-width: 440px; padding: 0 20px; }
+.flow path { stroke: var(--bar); stroke-width: 1.8; fill: none; stroke-dasharray: 4 8; }
+.flow rect { fill: var(--bg); stroke: var(--line); }
+.flow text { fill: var(--ink); font: 600 15px system-ui, sans-serif; text-anchor: middle; }
+.flow .main { fill: var(--lime); stroke: none; }
+.flow .on-main { fill: var(--deep); }
+.stage img { flex: none; border-radius: 16px 16px 0 0; border: 5px solid var(--case, #14201b); border-bottom: 0; background: var(--bg); object-fit: cover; object-position: top left; }
+.stage > :nth-child(2) { z-index: 1; }
+.phones { padding-top: 40px; }
+.phones img { width: 180px; height: 368px; }
+.phones > :first-child { transform: translate(28px, 44px) rotate(-5deg); }
+.phones > :nth-child(2) { transform: translateY(26px); }
+.phones > :last-child { transform: translate(-28px, 44px) rotate(5deg); }
+.windows { padding-top: 40px; }
+.windows picture { flex: none; }
+.windows img { display: block; width: 680px; height: 710px; }
+.windows > :not(:nth-child(2)) img { width: 560px; }
+.windows > :nth-child(2) img { height: auto; }
+.windows > :first-child { transform: translate(400px, 64px) rotate(-4deg); }
+.windows > :last-child { transform: translate(-50px, 64px) rotate(4deg); }
 
 dl { margin-top: 24px; }
 dl div { display: grid; grid-template-columns: 270px 1fr; gap: 4px 24px; padding: 14px 0; }
@@ -99,18 +109,23 @@ dd { margin: 0; }
   .bar { animation: grow .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 110ms + .3s); }
   details[open] .detail { animation: rise .35s ease-out; }
   .flow path { animation: flow 1.2s linear infinite; }
-  .flow circle { animation: blink 1.8s ease-in-out infinite; animation-delay: calc(var(--i) * -.43s); }
-  .phones img { transition: transform .9s cubic-bezier(.3,1.45,.5,1); }
-  .phones img:first-child { transition-delay: .3s; } .phones img:last-child { transition-delay: .42s; }
-  .phones.closed img { transform: translateY(420px); transition: none; }
-  .phones.closed img:first-child { transform: translate(184px, 420px); }
-  .phones.closed img:last-child { transform: translate(-184px, 420px); }
-  .phones.open:hover img { transition-delay: 0s; transition-duration: .45s; }
-  .phones.open:hover img:first-child { transform: translate(14px, 30px) rotate(-8deg); }
-  .phones.open:hover img:nth-child(2) { transform: translateY(10px); }
-  .phones.open:hover img:last-child { transform: translate(-14px, 30px) rotate(8deg); }
+  .phones > *, .windows > * { transition: transform .9s cubic-bezier(.3,1.45,.5,1); }
+  .stage > :first-child { transition-delay: .3s; } .stage > :last-child { transition-delay: .42s; }
+  .closed > * { transition: none; }
+  .phones.closed > * { transform: translateY(420px); }
+  .phones.closed > :first-child { transform: translate(184px, 420px); }
+  .phones.closed > :last-child { transform: translate(-184px, 420px); }
+  .windows.closed > * { transform: translateY(740px); }
+  .windows.closed > :first-child { transform: translate(600px, 740px); }
+  .windows.closed > :last-child { transform: translate(-250px, 740px); }
+  .open:hover > * { transition-delay: 0s; transition-duration: .45s; }
+  .phones.open:hover > :first-child { transform: translate(14px, 30px) rotate(-8deg); }
+  .phones.open:hover > :nth-child(2) { transform: translateY(10px); }
+  .phones.open:hover > :last-child { transform: translate(-14px, 30px) rotate(8deg); }
+  .windows.open:hover > :first-child { transform: translate(370px, 48px) rotate(-6deg); }
+  .windows.open:hover > :last-child { transform: translate(-20px, 48px) rotate(6deg); }
   @supports (animation-timeline: view()) {
-    .screens figure, .project > *, .more > *, dl div { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    .feature > :not(.stage), .cards article > :not(.stage), dl div { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
   }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
@@ -118,7 +133,6 @@ dd { margin: 0; }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes grow { from { transform: scaleX(0); } }
 @keyframes flow { to { stroke-dashoffset: -24; } }
-@keyframes blink { 50% { opacity: .3; } }
 
 @media (max-width: 760px) {
   .hero .wrap { grid-template-columns: 1fr; gap: 28px; padding-top: 48px; }
@@ -131,10 +145,13 @@ dd { margin: 0; }
   summary { grid-template-columns: 1fr; gap: 10px; }
   .track { height: 20px; }
   .detail { padding-left: 12px; }
-  .project, .screens, dl div { grid-template-columns: 1fr; }
-  .project { gap: 28px; padding: 32px 0; }
-  .phones { height: 330px; padding-inline: 0; }
-  .phones img { width: 138px; height: 290px; flex: none; }
+  .cards, dl div { grid-template-columns: minmax(0, 1fr); }
+  .stage, .feature .stage { height: 330px; }
+  .phones img { width: 138px; height: 290px; }
+  .windows { padding-top: 32px; }
+  .windows > :not(:nth-child(2)) { display: none; }
+  .windows img { width: 500px; height: 330px; }
+  .windows > :nth-child(2) { margin-left: 166px; }
 }
 </style>
 </head>
@@ -218,39 +235,40 @@ dd { margin: 0; }
 
 <section>
   <h2>Things I have built</h2>
-  <article class="project">
-    <div>
-      <h3>Orion</h3>
-      <p>An agentic SRE platform I am building at BNI. It groups a flood of monitoring alerts into a handful of incidents, and AI agents investigate each one.</p>
-      <p>Every conclusion shows its evidence and how sure it is, and nothing changes in production until a person approves it.</p>
+  <article class="feature">
+    <h3>Orion</h3>
+    <p>An agentic SRE platform I am building at BNI. It groups a flood of monitoring alerts into a handful of incidents, and AI agents investigate each one. Every conclusion shows its evidence and how sure it is, and nothing changes in production until a person approves it.</p>
+    <div class="stage windows">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="orion-list-dark.webp"><img loading="lazy" src="orion-list-light.webp" alt="Orion listing seven incidents with their severity and confidence"></picture>
+      <picture><source media="(prefers-color-scheme: dark)" srcset="orion-detail-dark.webp"><img loading="lazy" src="orion-detail-light.webp" alt="Orion showing the cause of an incident, what it ruled out and what to do now"></picture>
+      <picture><source media="(prefers-color-scheme: dark)" srcset="orion-evidence-dark.webp"><img loading="lazy" src="orion-evidence-light.webp" alt="Orion showing four numbered pieces of evidence"></picture>
     </div>
-    <svg class="flow" viewBox="0 0 520 368" role="img" aria-label="Many alerts grouped into a few incidents, which lead to one verdict that a person approves">
-      <path d="M44 40 C110 40 120 110 190 110"/><path d="M44 76 C110 76 120 110 190 110"/><path d="M44 112 C110 112 120 110 190 110"/><path d="M44 148 C110 148 120 190 190 190"/><path d="M44 184 C110 184 120 190 190 190"/><path d="M44 220 C110 220 120 190 190 190"/><path d="M44 256 C110 256 120 270 190 270"/><path d="M44 292 C110 292 120 270 190 270"/><path d="M44 328 C110 328 120 270 190 270"/><path d="M290 110 C330 110 330 190 366 190"/><path d="M290 190 C330 190 330 190 366 190"/><path d="M290 270 C330 270 330 190 366 190"/><path d="M433 218 L433 268"/>
-      <circle cx="38" cy="40" r="7" style="--i:0"/><circle cx="38" cy="76" r="7" style="--i:1"/><circle cx="38" cy="112" r="7" style="--i:2"/><circle cx="38" cy="148" r="7" style="--i:3"/><circle cx="38" cy="184" r="7" style="--i:4"/><circle cx="38" cy="220" r="7" style="--i:5"/><circle cx="38" cy="256" r="7" style="--i:6"/><circle cx="38" cy="292" r="7" style="--i:7"/><circle cx="38" cy="328" r="7" style="--i:8"/>
-      <rect x="190" y="88" width="100" height="44" rx="8"/><text x="240" y="115">Incident</text><rect x="190" y="168" width="100" height="44" rx="8"/><text x="240" y="195">Incident</text><rect x="190" y="248" width="100" height="44" rx="8"/><text x="240" y="275">Incident</text>
-      <rect class="verdict" x="366" y="162" width="134" height="56" rx="8"/><text class="on-lime" x="433" y="195">Verdict</text>
-      <rect x="356" y="268" width="154" height="44" rx="8"/><text x="433" y="295">Person approves</text>
-    </svg>
+    <p class="note">Screens show demo data.</p>
   </article>
-  <div class="screens">
-    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="orion-detail-dark.webp"><img loading="lazy" src="orion-detail-light.webp" alt="Orion showing the cause of an incident, what it ruled out and what to do now"></picture><figcaption>The verdict: what caused it, what was ruled out and what to do now.</figcaption></figure>
-    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="orion-list-dark.webp"><img loading="lazy" src="orion-list-light.webp" alt="Orion listing seven incidents with their severity and confidence"></picture><figcaption>Alerts grouped into incidents, each with how sure Orion is.</figcaption></figure>
-    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="orion-evidence-dark.webp"><img loading="lazy" src="orion-evidence-light.webp" alt="Orion showing four numbered pieces of evidence"></picture><figcaption>The evidence behind the verdict. All screens use demo data.</figcaption></figure>
-  </div>
-  <article class="project">
-    <div>
+  <div class="cards">
+    <article>
+      <div class="stage phones">
+        <img loading="lazy" alt="Dietary asking which part of the chicken was eaten" src="dietary-question.webp">
+        <img loading="lazy" alt="Dietary showing the nutrition of a meal" src="dietary-nutrition.webp">
+        <img loading="lazy" alt="Dietary showing weekly nutrition charts" src="dietary-charts.webp">
+      </div>
       <h3>Dietary</h3>
       <p>An Android app that tracks what you eat, asks follow-up questions about the meal and shows your nutrition over time. Built with Jetpack Compose, Room and Ktor.</p>
       <p><a class="go" href="https://github.com/cisnux-seed/dietary-capstone">Read the code</a></p>
-    </div>
-    <div class="phones">
-      <img loading="lazy" alt="Dietary asking which part of the chicken was eaten" src="dietary-question.webp">
-      <img loading="lazy" alt="Dietary showing the nutrition of a meal" src="dietary-nutrition.webp">
-      <img loading="lazy" alt="Dietary showing weekly nutrition charts" src="dietary-charts.webp">
-    </div>
-  </article>
-  <div class="more">
-    <article><h3><a href="https://www.dkatalis.com/our-work">People Xperience</a></h3><p>HR platform by DKatalis covering onboarding, leave, reimbursement and learning. I worked on its backend.</p></article>
+    </article>
+    <article>
+      <div class="stage">
+        <svg class="flow" viewBox="0 0 440 340" role="img" aria-label="Onboarding, leave, reimbursement and learning call one backend, which stores its data in PostgreSQL">
+          <path d="M150 62 C195 62 185 170 228 170"/><path d="M150 134 C195 134 185 170 228 170"/><path d="M150 206 C195 206 185 170 228 170"/><path d="M150 278 C195 278 185 170 228 170"/><path d="M324 196 L324 250"/>
+          <rect x="10" y="40" width="140" height="44" rx="8"/><text x="80" y="67">Onboarding</text><rect x="10" y="112" width="140" height="44" rx="8"/><text x="80" y="139">Leave</text><rect x="10" y="184" width="140" height="44" rx="8"/><text x="80" y="211">Reimbursement</text><rect x="10" y="256" width="140" height="44" rx="8"/><text x="80" y="283">Learning</text>
+          <rect class="main" x="228" y="142" width="192" height="56" rx="8"/><text class="on-main" x="324" y="175">Backend I worked on</text>
+          <rect x="254" y="250" width="140" height="44" rx="8"/><text x="324" y="277">PostgreSQL</text>
+        </svg>
+      </div>
+      <h3>People Xperience</h3>
+      <p>An HR platform by DKatalis covering onboarding, leave, reimbursement and learning. I worked on its backend with TypeScript, Firebase Cloud Functions and PostgreSQL.</p>
+      <p><a class="go" href="https://www.dkatalis.com/our-work">See it at DKatalis</a></p>
+    </article>
   </div>
 </section>
 
@@ -277,12 +295,16 @@ dd { margin: 0; }
   </div>
 </footer>
 <script>
-const phones = document.querySelector('.phones');
-phones.classList.add('closed');
-new IntersectionObserver(([entry]) => {
-  if (entry.intersectionRatio >= .4) phones.classList.replace('closed', 'open');
-  else if (!entry.isIntersecting) phones.classList.replace('open', 'closed');
-}, { threshold: [0, .4] }).observe(phones);
+const watch = new IntersectionObserver(entries => {
+  for (const { target, intersectionRatio, isIntersecting } of entries) {
+    if (intersectionRatio >= .4) target.classList.replace('closed', 'open');
+    else if (!isIntersecting) target.classList.replace('open', 'closed');
+  }
+}, { threshold: [0, .4] });
+for (const stage of document.querySelectorAll('.phones, .windows')) {
+  stage.classList.add('closed');
+  watch.observe(stage);
+}
 </script>
 </body>
 </html>
