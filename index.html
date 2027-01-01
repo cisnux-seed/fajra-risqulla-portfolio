@@ -65,8 +65,25 @@ details[open] .bar { background: var(--lime); box-shadow: inset 0 0 0 1.5px var(
 .feature h3 { font-size: 30px; }
 .feature p { margin-top: 10px; max-width: 44em; }
 .stage { display: flex; justify-content: center; background: var(--panel); border-radius: 16px; height: 400px; overflow: hidden; }
-.feature .stage { height: 722px; margin-top: 28px; }
-.feature .note { margin-top: 12px; color: var(--soft); font-size: 15px; }
+.steps { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 28px; padding: 0; border: 0; }
+.steps legend { position: absolute; clip-path: inset(50%); }
+.steps label { padding: 8px 0; border-bottom: 2px solid transparent; color: var(--soft); font-weight: 600; cursor: pointer; }
+.steps input { position: absolute; opacity: 0; }
+.steps label:hover { color: inherit; }
+.steps label:has(:checked) { color: inherit; border-color: currentColor; }
+.steps label:has(:focus-visible) { outline: 2px solid currentColor; outline-offset: 4px; }
+.feature .stage { display: grid; justify-content: stretch; height: auto; margin-top: 16px; padding: 24px 40px 0; }
+.screens figure { grid-area: 1 / 1; margin: 0; visibility: hidden; opacity: 0; transition: opacity .35s, visibility .35s; }
+.screens figcaption { margin-bottom: 20px; font-size: 17px; }
+.screens figure { display: flex; flex-direction: column-reverse; }
+.screens img { display: block; width: 100%; height: auto; }
+.feature:has(label:nth-of-type(1) :checked) figure:nth-child(1),
+.feature:has(label:nth-of-type(2) :checked) figure:nth-child(2),
+.feature:has(label:nth-of-type(3) :checked) figure:nth-child(3),
+.feature:has(label:nth-of-type(4) :checked) figure:nth-child(4),
+.feature:has(label:nth-of-type(5) :checked) figure:nth-child(5)
+{ visibility: visible; opacity: 1; }
+.feature .note { margin-top: 24px; color: var(--soft); font-size: 15px; }
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 64px; }
 .cards h3 { margin-top: 20px; }
 .cards p { margin-top: 8px; }
@@ -84,13 +101,6 @@ details[open] .bar { background: var(--lime); box-shadow: inset 0 0 0 1.5px var(
 .phones > :first-child { transform: translate(28px, 44px) rotate(-5deg); }
 .phones > :nth-child(2) { transform: translateY(26px); }
 .phones > :last-child { transform: translate(-28px, 44px) rotate(5deg); }
-.windows { padding-top: 40px; }
-.windows picture { flex: none; }
-.windows img { display: block; width: 680px; height: 710px; }
-.windows > :not(:nth-child(2)) img { width: 560px; }
-.windows > :nth-child(2) img { height: auto; }
-.windows > :first-child { transform: translate(400px, 64px) rotate(-4deg); }
-.windows > :last-child { transform: translate(-50px, 64px) rotate(4deg); }
 
 dl { margin-top: 24px; }
 dl div { display: grid; grid-template-columns: 270px 1fr; gap: 4px 24px; padding: 14px 0; }
@@ -109,21 +119,18 @@ dd { margin: 0; }
   .bar { animation: grow .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 110ms + .3s); }
   details[open] .detail { animation: rise .35s ease-out; }
   .flow path { animation: flow 1.2s linear infinite; }
-  .phones > *, .windows > * { transition: transform .9s cubic-bezier(.3,1.45,.5,1); }
+  .phones > * { transition: transform .9s cubic-bezier(.3,1.45,.5,1); }
   .stage > :first-child { transition-delay: .3s; } .stage > :last-child { transition-delay: .42s; }
   .closed > * { transition: none; }
+  .screens picture { transition: transform .9s cubic-bezier(.2,.9,.3,1); }
+  .screens.closed picture { transform: translateY(104%); }
   .phones.closed > * { transform: translateY(420px); }
   .phones.closed > :first-child { transform: translate(184px, 420px); }
   .phones.closed > :last-child { transform: translate(-184px, 420px); }
-  .windows.closed > * { transform: translateY(740px); }
-  .windows.closed > :first-child { transform: translate(600px, 740px); }
-  .windows.closed > :last-child { transform: translate(-250px, 740px); }
   .open:hover > * { transition-delay: 0s; transition-duration: .45s; }
   .phones.open:hover > :first-child { transform: translate(14px, 30px) rotate(-8deg); }
   .phones.open:hover > :nth-child(2) { transform: translateY(10px); }
   .phones.open:hover > :last-child { transform: translate(-14px, 30px) rotate(8deg); }
-  .windows.open:hover > :first-child { transform: translate(370px, 48px) rotate(-6deg); }
-  .windows.open:hover > :last-child { transform: translate(-20px, 48px) rotate(6deg); }
   @supports (animation-timeline: view()) {
     .feature > :not(.stage), .cards article > :not(.stage), dl div { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
   }
@@ -146,12 +153,13 @@ dd { margin: 0; }
   .track { height: 20px; }
   .detail { padding-left: 12px; }
   .cards, dl div { grid-template-columns: minmax(0, 1fr); }
-  .stage, .feature .stage { height: 330px; }
+  .stage { height: 330px; }
+  .feature .stage { justify-content: start; grid-template-columns: minmax(0, 1fr); padding: 20px 0 0 20px; }
+  .steps { gap: 0 20px; }
+  .screens figcaption { padding-right: 20px; font-size: 16px; }
+  .screens img { width: calc(100% + 16px); max-width: none; height: 410px; }
+  .screens figure:nth-child(3) img { object-position: 48% 0; }
   .phones img { width: 138px; height: 290px; }
-  .windows { padding-top: 32px; }
-  .windows > :not(:nth-child(2)) { display: none; }
-  .windows img { width: 500px; height: 330px; }
-  .windows > :nth-child(2) { margin-left: 166px; }
 }
 </style>
 </head>
@@ -238,10 +246,20 @@ dd { margin: 0; }
   <article class="feature">
     <h3>Orion</h3>
     <p>An agentic SRE platform I am building at BNI. It groups a flood of monitoring alerts into a handful of incidents, and AI agents investigate each one. Every conclusion shows its evidence and how sure it is, and nothing changes in production until a person approves it.</p>
-    <div class="stage windows">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="orion-list-dark.webp"><img loading="lazy" src="orion-list-light.webp" alt="Orion listing seven incidents with their severity and confidence"></picture>
-      <picture><source media="(prefers-color-scheme: dark)" srcset="orion-detail-dark.webp"><img loading="lazy" src="orion-detail-light.webp" alt="Orion showing the cause of an incident, what it ruled out and what to do now"></picture>
-      <picture><source media="(prefers-color-scheme: dark)" srcset="orion-evidence-dark.webp"><img loading="lazy" src="orion-evidence-light.webp" alt="Orion showing four numbered pieces of evidence"></picture>
+    <fieldset class="steps">
+      <legend>Orion screens</legend>
+      <label><input type="radio" name="screen">Group the alerts</label>
+      <label><input type="radio" name="screen" checked>Find the cause</label>
+      <label><input type="radio" name="screen">See what is affected</label>
+      <label><input type="radio" name="screen">Ask a question</label>
+      <label><input type="radio" name="screen">Approve the fix</label>
+    </fieldset>
+    <div class="stage screens">
+      <figure><picture><source media="(prefers-color-scheme: dark)" srcset="orion-incidents-dark.webp"><img src="orion-incidents-light.webp" width="1024" height="680" alt="Orion incident list"></picture><figcaption>A flood of alerts becomes a short list of incidents.</figcaption></figure>
+      <figure><picture><source media="(prefers-color-scheme: dark)" srcset="orion-detail-dark.webp"><img src="orion-detail-light.webp" width="1024" height="680" alt="Orion incident with its cause and next steps"></picture><figcaption>Agents investigate and say how sure they are.</figcaption></figure>
+      <figure><picture><source media="(prefers-color-scheme: dark)" srcset="orion-map-dark.webp"><img src="orion-map-light.webp" width="1024" height="680" alt="Orion map centred on Payments API"></picture><figcaption>A map shows every application and what it depends on.</figcaption></figure>
+      <figure><picture><source media="(prefers-color-scheme: dark)" srcset="orion-chat-dark.webp"><img src="orion-chat-light.webp" width="1024" height="680" alt="Orion answering why QR payments are failing"></picture><figcaption>Ask in plain words and get an answer with its readings.</figcaption></figure>
+      <figure><picture><source media="(prefers-color-scheme: dark)" srcset="orion-approvals-dark.webp"><img src="orion-approvals-light.webp" width="1024" height="680" alt="Orion waiting for a person to approve a restart"></picture><figcaption>Nothing changes until a person says yes.</figcaption></figure>
     </div>
     <p class="note">Screens show demo data.</p>
   </article>
@@ -301,7 +319,7 @@ const watch = new IntersectionObserver(entries => {
     else if (!isIntersecting) target.classList.replace('open', 'closed');
   }
 }, { threshold: [0, .4] });
-for (const stage of document.querySelectorAll('.phones, .windows')) {
+for (const stage of document.querySelectorAll('.phones, .screens')) {
   stage.classList.add('closed');
   watch.observe(stage);
 }
